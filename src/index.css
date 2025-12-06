@@ -1,0 +1,182 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0 0% 100%;
+    --foreground: 200 30% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 30% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 30% 20%;
+    --primary: 199 65% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 82 45% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 200 15% 50%;
+    --accent: 82 45% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 31% 91%;
+    --input: 214 31% 91%;
+    --ring: 199 65% 35%;
+    --chart-1: 199 65% 35%;
+    --chart-2: 82 45% 60%;
+    --chart-3: 173 58% 39%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 200 30% 20%;
+    --sidebar-primary: 199 65% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 200 30% 20%;
+    --sidebar-border: 214 31% 91%;
+    --sidebar-ring: 199 65% 35%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 200 30% 10%;
+    --foreground: 0 0% 98%;
+    --card: 200 30% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 200 30% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 199 65% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 82 45% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 200 20% 20%;
+    --muted-foreground: 200 10% 70%;
+    --accent: 82 45% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 20% 25%;
+    --input: 200 20% 25%;
+    --ring: 199 65% 45%;
+    --chart-1: 199 65% 45%;
+    --chart-2: 82 45% 50%;
+    --chart-3: 173 58% 45%;
+    --chart-4: 43 74% 60%;
+    --chart-5: 27 87% 60%;
+    --sidebar-background: 200 30% 12%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 199 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 20%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 200 20% 25%;
+    --sidebar-ring: 199 65% 45%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .animated-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--primary) / 0.05) 25%,
+      hsl(var(--secondary) / 0.08) 50%,
+      hsl(var(--accent) / 0.05) 75%,
+      hsl(var(--background)) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .floating-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+  }
+
+  .orb-1 {
+    top: 10%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background: hsl(var(--primary));
+    animation-delay: 0s;
+  }
+
+  .orb-2 {
+    top: 60%;
+    right: 10%;
+    width: 400px;
+    height: 400px;
+    background: hsl(var(--secondary));
+    animation-delay: 5s;
+  }
+
+  .orb-3 {
+    bottom: 10%;
+    left: 50%;
+    width: 350px;
+    height: 350px;
+    background: hsl(var(--accent));
+    animation-delay: 10s;
+  }
+}
+
